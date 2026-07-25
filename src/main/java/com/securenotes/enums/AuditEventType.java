@@ -1,0 +1,15 @@
+package com.securenotes.enums;
+
+public enum AuditEventType {
+    NOTE_CREATED,
+    NOTE_UPDATED,
+    NOTE_DELETED,
+    NOTE_RESTORED,
+    SHARE_GRANTED,
+    SHARE_UPDATED,
+    SHARE_REVOKED,
+    SHARE_EXPIRED,
+    PUBLIC_LINK_CREATED,
+    PUBLIC_LINK_REVOKED,
+    PUBLIC_LINK_ACCESSED
+}

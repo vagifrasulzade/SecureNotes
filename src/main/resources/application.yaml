@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: securenotes
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/securenotes}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-stacktrace: never
+
+app:
+  security:
+    jwt:
+      secret: ${SECURENOTES_JWT_SECRET:}
+      access-token-ttl-seconds: ${SECURENOTES_JWT_TTL_SECONDS:3600}
+      issuer: securenotes
+  crypto:
+    master-key-base64: ${SECURENOTES_ENCRYPTION_KEY:}
+    key-version: ${SECURENOTES_KEY_VERSION:1}
+  public-link:
+    base-url: ${SECURENOTES_PUBLIC_LINK_BASE_URL:http://localhost:8080}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    com.securenotes: INFO
